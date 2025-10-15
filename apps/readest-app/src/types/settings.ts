@@ -2,6 +2,7 @@ import { CustomTheme } from '@/styles/themes';
 import { CustomFont } from '@/styles/fonts';
 import { CustomTexture } from '@/styles/textures';
 import { HighlightColor, HighlightStyle, ViewSettings } from './book';
+import { WebDAVConfig } from './webdav';
 
 export type ThemeType = 'light' | 'dark' | 'auto';
 export type LibraryViewModeType = 'grid' | 'list';
@@ -62,6 +63,7 @@ export interface SystemSettings {
   customTextures: CustomTexture[];
 
   kosync: KOSyncSettings;
+  webdav: WebDAVConfig;
 
   lastSyncedAtBooks: number;
   lastSyncedAtConfigs: number;

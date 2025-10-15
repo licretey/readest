@@ -7,6 +7,7 @@ import { AuthProvider } from '@/context/AuthContext';
 import { useEnv } from '@/context/EnvContext';
 import { CSPostHogProvider } from '@/context/PHContext';
 import { SyncProvider } from '@/context/SyncContext';
+import { WebDAVProvider } from '@/context/WebDAVContext';
 import { initSystemThemeListener, loadDataTheme } from '@/store/themeStore';
 import { useSettingsStore } from '@/store/settingsStore';
 import { useDeviceControlStore } from '@/store/deviceStore';
@@ -70,7 +71,9 @@ const Providers = ({ children }: { children: React.ReactNode }) => {
     <CSPostHogProvider>
       <AuthProvider>
         <IconContext.Provider value={{ size: `${iconSize}px` }}>
-          <SyncProvider>{children}</SyncProvider>
+          <SyncProvider>
+            <WebDAVProvider>{children}</WebDAVProvider>
+          </SyncProvider>
         </IconContext.Provider>
       </AuthProvider>
     </CSPostHogProvider>

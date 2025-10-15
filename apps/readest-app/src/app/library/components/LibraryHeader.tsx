@@ -7,6 +7,7 @@ import { PiSelectionAllDuotone } from 'react-icons/pi';
 import { PiDotsThreeCircle } from 'react-icons/pi';
 import { MdOutlineMenu, MdArrowBackIosNew } from 'react-icons/md';
 import { IoMdCloseCircle } from 'react-icons/io';
+import { WebDAVSyncIndicator } from '@/components/sync/WebDAVSyncIndicator';
 
 import { useEnv } from '@/context/EnvContext';
 import { useThemeStore } from '@/store/themeStore';
@@ -121,6 +122,7 @@ const LibraryHeader: React.FC<LibraryHeaderProps> = ({
     >
       <div className='flex w-full items-center justify-between space-x-6 sm:space-x-12'>
         <div className='exclude-title-bar-mousedown relative flex w-full items-center pl-4'>
+          <WebDAVSyncIndicator className="mr-4" />
           {isInGroupView && (
             <button
               onClick={() => {

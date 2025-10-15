@@ -28,6 +28,7 @@ import { getUserPlan } from '@/utils/access';
 import { getAppleIdAuth, Scope } from './utils/appleIdAuth';
 import { authWithCustomTab, authWithSafari } from './utils/nativeAuth';
 import WindowButtons from '@/components/WindowButtons';
+import { WebDAVLogin } from '@/components/auth/WebDAVLogin';
 
 type OAuthProvider = 'google' | 'apple' | 'azure' | 'github';
 
@@ -72,6 +73,7 @@ export default function AuthPage() {
   const { settings, setSettings, saveSettings } = useSettingsStore();
   const [port, setPort] = useState<number | null>(null);
   const [isMounted, setIsMounted] = useState(false);
+  const [showWebDAVLogin, setShowWebDAVLogin] = useState(false);
   const isOAuthServerRunning = useRef(false);
   const useCustomeOAuth = useRef(false);
 
@@ -235,6 +237,16 @@ export default function AuthPage() {
     router.back();
   };
 
+  const handleWebDAVSuccess = () => {
+    setShowWebDAVLogin(false);
+    // 重定向到主页面
+    router.push('/library');
+  };
+
+  const handleWebDAVCancel = () => {
+    setShowWebDAVLogin(false);
+  };
+
   const getAuthLocalization = () => {
     return {
       variables: {
@@ -338,6 +350,25 @@ export default function AuthPage() {
     return null;
   }
 
+  // 显示 WebDAV 登录界面
+  if (showWebDAVLogin) {
+    return (
+      <div
+        className={clsx(
+          'bg-base-100 inset-0 flex h-[100vh] select-none flex-col items-center justify-center overflow-hidden',
+          appService?.hasRoundedWindow && isRoundedWindow && 'window-border rounded-window',
+        )}
+      >
+        <div className="w-full max-w-md p-6">
+          <WebDAVLogin
+            onSuccess={handleWebDAVSuccess}
+            onCancel={handleWebDAVCancel}
+          />
+        </div>
+      </div>
+    );
+  }
+
   // For tauri app development, use a custom OAuth server to handle the OAuth callback
   // For tauri app production, use deeplink to handle the OAuth callback
   // For web app, use the built-in OAuth callback page /auth/callback
@@ -407,6 +438,23 @@ export default function AuthPage() {
             label={_('Sign in with GitHub')}
           />
           <hr className='border-base-300 my-3 mt-6 w-64 border-t' />
+
+          {/* WebDAV 登录选项 */}
+          <button
+            onClick={() => setShowWebDAVLogin(true)}
+            className={clsx(
+              'mb-4 flex w-64 items-center justify-center rounded border p-2.5',
+              'bg-base-100 border-base-300 hover:bg-base-200 shadow-sm transition',
+            )}
+          >
+            <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+            </svg>
+            <span className='text-base-content/75 text-sm'>{_('Connect to WebDAV')}</span>
+          </button>
+
+          <hr className='border-base-300 my-3 w-64 border-t' />
+
           <div className='w-full'>
             <Auth
               supabaseClient={supabase}
@@ -429,6 +477,22 @@ export default function AuthPage() {
       >
         <IoArrowBack className='text-base-content' />
       </button>
+      {/* WebDAV 登录选项 */}
+      <button
+        onClick={() => setShowWebDAVLogin(true)}
+        className={clsx(
+          'mb-4 flex w-full items-center justify-center rounded border p-2.5',
+          'bg-base-100 border-base-300 hover:bg-base-200 shadow-sm transition',
+        )}
+      >
+        <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+        </svg>
+        <span className='text-base-content/75 text-sm'>{_('Connect to WebDAV')}</span>
+      </button>
+
+      <hr className='border-base-300 my-4 border-t' />
+
       <Auth
         supabaseClient={supabase}
         appearance={{ theme: ThemeSupa }}
